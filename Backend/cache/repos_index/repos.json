@@ -1,0 +1,24 @@
+{
+  "class-track-43aba04e88": {
+    "repo_id": "class-track-43aba04e88",
+    "repo_name": "Class-Track",
+    "github_url": "https://github.com/KadakSingh19/Class-Track",
+    "branch": "main",
+    "cache_dir": "C:\\Users\\kanva\\Downloads\\TraceMind\\Backend\\cache\\repos_index\\class-track-43aba04e88",
+    "source_snapshot_dir": "C:\\Users\\kanva\\Downloads\\TraceMind\\Backend\\cache\\repos_index\\class-track-43aba04e88\\repo_snapshot",
+    "status": "ready",
+    "chunks_indexed": 101,
+    "nodes_in_graph": 140
+  },
+  "typing_test-811d58b602": {
+    "repo_id": "typing_test-811d58b602",
+    "repo_name": "typing_test",
+    "github_url": "https://github.com/kanvapatel1234/typing_test",
+    "branch": "main",
+    "cache_dir": "C:\\Users\\kanva\\Downloads\\TraceMind\\Backend\\cache\\repos_index\\typing_test-811d58b602",
+    "source_snapshot_dir": "C:\\Users\\kanva\\Downloads\\TraceMind\\Backend\\cache\\repos_index\\typing_test-811d58b602\\repo_snapshot",
+    "status": "ready",
+    "chunks_indexed": 2,
+    "nodes_in_graph": 3
+  }
+}

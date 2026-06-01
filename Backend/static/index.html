@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace Repo</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2ff;
+
+      --text: #0f172a;
+      --muted: #64748b;
+      --subtle: #94a3b8;
+
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.10);
+
+      --danger: #b91c1c;
+      --warning: #b45309;
+      --success: #059669;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      --shadow-strong: 0 14px 34px rgba(15, 23, 42, 0.08);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.95;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(37, 99, 235, 0.02) 55%, transparent 75%);
+    }
+
+    body::after {
+      width: 520px;
+      height: 520px;
+      right: -180px;
+      top: 80px;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.10) 0%, rgba(15, 118, 110, 0.02) 58%, transparent 78%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .landing-shell {
+      width: min(1180px, 100%);
+      display: grid;
+      gap: 24px;
+      padding: 0 8px 24px;
+    }
+
+    .landing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #475569;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .header-btn {
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #0f172a;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .header-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .header-btn.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+    }
+
+    .form-panel,
+    .section {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-preview {
+      margin-top: 0;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.96)),
+        linear-gradient(135deg, rgba(37, 99, 235, 0.04), rgba(15, 118, 110, 0.04));
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+      display: grid;
+      gap: 14px;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-top strong {
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .preview-chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 12px;
+    }
+
+    .preview-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .preview-card h4 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+    }
+
+    .preview-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .preview-bar {
+      display: grid;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.06), rgba(15, 118, 110, 0.06));
+      border: 1px solid rgba(37, 99, 235, 0.10);
+    }
+
+    .preview-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .preview-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+
+    .preview-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .form-panel {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100%;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .form-panel-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fafcff, #ffffff);
+    }
+
+    .form-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .form-panel-header h2 {
+      margin: 8px 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: -0.04em;
+    }
+
+    .form-panel-header p {
+      margin: 0;
+      color: #475569;
+      line-height: 1.7;
+    }
+
+    .form-panel-body {
+      padding: 22px 24px 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    button:hover {
+      opacity: 0.96;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.14);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    button:not(:disabled):active { transform: translateY(1px); }
+
+    .section {
+      padding: 26px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h3 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2vw, 1.85rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      min-height: 180px;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -18px -18px auto;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(15, 118, 110, 0.08));
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.92rem;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .workflow-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      border: 1px solid var(--border);
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .workflow-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .workflow-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .workflow-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .workflow-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.92rem;
+    }
+
+    .footer {
+      padding: 18px 6px 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .card {
+      width: min(680px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0 0 16px; color: var(--muted); }
+
+    .meta {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .error {
+      margin-top: 12px;
+      color: var(--danger);
+      font-size: 0.92rem;
+    }
+
+    .chat-shell {
+      width: min(1100px, 100%);
+      height: min(92vh, 980px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topbar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+
+    .repo-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-area {
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .bubble {
+      border-radius: 14px;
+      padding: 12px 14px;
+      max-width: min(84%, 820px);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.95rem;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+    }
+
+    .bubble-content {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bubble-content p {
+      margin: 0;
+    }
+
+    .bubble-content h1,
+    .bubble-content h2,
+    .bubble-content h3,
+    .bubble-content h4,
+    .bubble-content h5,
+    .bubble-content h6 {
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+
+    .bubble-content h1 { font-size: 1.25rem; }
+    .bubble-content h2 { font-size: 1.12rem; }
+    .bubble-content h3 { font-size: 1.02rem; }
+    .bubble-content h4 { font-size: 0.98rem; }
+    .bubble-content h5 { font-size: 0.94rem; }
+    .bubble-content h6 { font-size: 0.92rem; }
+
+    .bubble-content .section-block {
+      display: grid;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .bubble-content .section-block + .section-block {
+      margin-top: 4px;
+    }
+
+    .bubble-content ul,
+    .bubble-content ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .bubble-content li {
+      margin: 0;
+    }
+
+    .bubble-content pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .bubble-content code {
+      background: rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+
+    .bubble-content pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+    }
+
+    .bubble-content blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 4px solid var(--primary);
+      background: rgba(37, 99, 235, 0.06);
+      border-radius: 0 10px 10px 0;
+      color: #0f172a;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+    }
+
+    .assistant {
+      align-self: flex-start;
+      width: min(100%, 860px);
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+    }
+
+    .assistant-tools {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+    }
+
+    .summary-pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border: 1px solid;
+    }
+
+    .badge-warning {
+      color: var(--warning);
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+
+    .ghost-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ghost-btn:hover {
+      transform: translateY(-1px);
+      background: #dbeafe;
+    }
+
+    .typing {
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding-left: 4px;
+      display: grid;
+      gap: 6px;
+      align-items: start;
+      line-height: 1.45;
+    }
+
+    .typing-title {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .typing-log {
+      color: #475569;
+      font-size: 0.82rem;
+      white-space: pre-line;
+    }
+
+    .input-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .input-bar label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .modal-card {
+      width: min(960px, 100%);
+      height: min(88vh, 760px);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-strong);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      overflow: hidden;
+    }
+
+    .modal-card.analysis-card {
+      width: min(1120px, 100%);
+      height: min(90vh, 860px);
+      grid-template-rows: auto auto auto 1fr;
+    }
+
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+
+    .modal-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .analysis-summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #f8fafc, #ffffff);
+    }
+
+    .metric-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .analysis-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 14px 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .analysis-body {
+      overflow-y: auto;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.05) 0%, transparent 22%),
+        radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.05) 0%, transparent 22%),
+        #ffffff;
+    }
+
+    .analysis-panel {
+      display: none;
+      height: 100%;
+    }
+
+    .analysis-panel.active {
+      display: block;
+    }
+
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .trace-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .trace-step-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .trace-step {
+      border-left: 4px solid #cbd5e1;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+
+    .trace-step.ok { border-left-color: var(--success); }
+    .trace-step.warn { border-left-color: #f59e0b; }
+
+    .trace-step-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .trace-step-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .trace-step-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .chunk-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .chunk-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px 14px;
+    }
+
+    .chunk-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chunk-id {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.88rem;
+    }
+
+    .chunk-summary {
+      color: #334155;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-top: 6px;
+      white-space: pre-wrap;
+    }
+
+    .chunk-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .details-block {
+      margin-top: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      color: #475569;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+    }
+
+    .graph-wrap {
+      position: relative;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.04) 0%, transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(15, 118, 110, 0.04) 0%, transparent 35%),
+        #ffffff;
+    }
+
+    .graph-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .close-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease;
+    }
+
+    .close-btn:hover {
+      transform: translateY(-1px);
+      background: #cbd5e1;
+      box-shadow: none;
+    }
+
+    .copy-btn {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-1px);
+      background: #bae6fd;
+      box-shadow: none;
+    }
+
+    @media (max-width: 900px) {
+      .chat-shell { height: 100vh; border-radius: 0; }
+      .screen { padding: 0; }
+      .landing-shell { padding: 0 14px 18px; }
+      .landing-header { position: static; flex-wrap: wrap; }
+      .nav-links { width: 100%; justify-content: flex-start; }
+      .feature-grid,
+      .workflow-grid,
+      .preview-grid { grid-template-columns: 1fr; }
+      .form-panel,
+      .section { border-radius: 20px; }
+      .form-panel-body { padding: 20px; }
+      .hero-preview { padding: 14px; }
+      .landing-header { gap: 12px; }
+      .input-bar {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "input send"
+          "toggle toggle";
+      }
+      #chatInput { grid-area: input; }
+      #sendBtn { grid-area: send; }
+      #graphToggleLabel { grid-area: toggle; }
+      .bubble { max-width: 96%; }
+      .analysis-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .screen {
+        padding: 0;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-copy {
+        font-size: 0.98rem;
+      }
+
+      .landing-header,
+      .section,
+      .hero-panel,
+      .form-panel-header,
+      .form-panel-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .modal {
+        padding: 0;
+      }
+
+      .modal-card.analysis-card {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+      }
+
+      .modal-card {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+      }
+
+      .analysis-body {
+        padding: 12px;
+      }
+
+      .analysis-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .trace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-shell {
+        height: 100vh;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="ingestScreen" class="screen">
+    <div class="landing-shell">
+      <header class="landing-header">
+        <div class="brand">
+          <div class="brand-mark">TR</div>
+          <div class="brand-copy">
+            <div class="brand-title">Trace Repo</div>
+            <div class="brand-subtitle">Evidence-first repository intelligence</div>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#analyze-box">Analyze</a>
+          <a href="#footer">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="header-btn" type="button" onclick="document.getElementById('analyze-box').scrollIntoView({behavior:'smooth', block:'start'})">Explore</button>
+          <button class="header-btn primary" type="button" onclick="document.getElementById('analyzeBtn').click()">Analyze Repo</button>
+        </div>
+      </header>
+
+      <aside class="form-panel" id="analyze-box">
+          <div class="form-panel-header">
+            <div class="form-eyebrow">Analyze repository</div>
+            <h2>Drop in a GitHub repo URL</h2>
+            <p>Index the repository and move directly into an answer workspace with traceable insights.</p>
+          </div>
+          <div class="form-panel-body">
+            <div class="form-grid">
+              <input id="repoUrl" type="url" placeholder="Paste GitHub repo URL" autocomplete="off" />
+              <input id="branch" type="text" placeholder="Branch (default: main)" value="main" autocomplete="off" />
+              <button id="analyzeBtn">Analyze Repository</button>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <strong>Graph-backed answers</strong>
+                <span>Jump from the response into the evidence graph and inspect connected nodes.</span>
+              </div>
+              <div class="mini-card">
+                <strong>Chunk drill-down</strong>
+                <span>See the chunk IDs, summaries, and file pointers used to generate the answer.</span>
+              </div>
+            </div>
+
+            <div id="ingestLoading" class="meta hidden">Analyzing repository...</div>
+            <div id="ingestMeta" class="meta hidden"></div>
+            <div id="ingestError" class="error hidden"></div>
+          </div>
+      </aside>
+
+      <section class="section" id="features">
+        <div class="section-header">
+          <div>
+            <h3>Designed for review, not just retrieval</h3>
+            <p>Trace Repo keeps the response clean, then exposes the evidence trail only when you need to inspect how the answer was assembled.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h4>Analyze Answer</h4>
+            <p>A single entry point for trace, graph, and chunks used, so the user can inspect the answer from multiple angles.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h4>Professional evidence flow</h4>
+            <p>Show retrieval quality, fallback usage, verification status, and groundedness in a polished summary bar.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h4>Node explorer</h4>
+            <p>Let users click a node ID and inspect the metadata behind it: file path, function name, summary, and score.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">04</div>
+            <h4>Clean chat experience</h4>
+            <p>Keep the main answer readable with better spacing, typography, and a layout that feels like a product site.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="section-header">
+          <div>
+            <h3>How Trace Repo works</h3>
+            <p>A simple three-step flow that stays fast for users while still surfacing the data that matters.</p>
+          </div>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-card">
+            <div class="workflow-step">1</div>
+            <h4>Index</h4>
+            <p>Upload a repo URL and build the knowledge base from code chunks, graph relationships, and metadata.</p>
+          </div>
+          <div class="workflow-card">
+            <div class="workflow-step">2</div>
+            <h4>Ask</h4>
+            <p>Query the repository in natural language and keep the existing answer engine intact for grounded responses.</p>
+          </div>
+          <div class="workflow-card">
+            <div class="workflow-step">3</div>
+            <h4>Inspect</h4>
+            <p>Open Analyze Answer to review trace steps, graph, and evidence chunks in a professional analysis panel.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer" id="footer">
+        Trace Repo is built for evidence-based code understanding. The homepage is a presentation layer on top of the same answering engine.
+      </footer>
+    </div>
+  </section>
+
+  <section id="chatScreen" class="screen hidden">
+    <div class="chat-shell">
+      <div class="topbar">
+        <div>
+          <div style="font-size:0.78rem;color:#6b7280;">Repository Ready</div>
+          <div id="repoTitle" class="repo-name">-</div>
+        </div>
+        <button id="newRepoBtn" class="ghost-btn">Analyze Another Repo</button>
+      </div>
+
+      <div id="chatArea" class="chat-area"></div>
+
+      <div class="input-bar">
+        <input id="chatInput" type="text" placeholder="Ask a question about this codebase..." />
+        <button id="sendBtn">Send</button>
+        <label id="graphToggleLabel">
+          <input id="includeGraph" type="checkbox" checked /> Include graph
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div id="analysisModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="analysisModalTitle">
+    <div class="modal-card analysis-card">
+      <div class="modal-topbar">
+        <h2 id="analysisModalTitle" class="modal-title">Analyze Answer</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="copyAnalysisBtn" class="copy-btn">Copy Trace</button>
+          <button id="closeAnalysisBtn" class="close-btn">Close</button>
+        </div>
+      </div>
+      <div id="analysisMeta" class="modal-meta">No analysis loaded.</div>
+      <div id="analysisSummary" class="analysis-summary"></div>
+      <div class="analysis-tabs">
+        <button class="tab-btn active" data-tab="trace">Trace Answer</button>
+        <button class="tab-btn" data-tab="graph">View Graph</button>
+        <button class="tab-btn" data-tab="chunks">View Chunks Used</button>
+      </div>
+      <div class="analysis-body">
+        <section id="tracePanel" class="analysis-panel active"></section>
+        <section id="graphPanel" class="analysis-panel">
+          <div class="graph-wrap" style="height:100%; min-height: 520px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;">
+            <svg id="analysisGraphSvg" class="graph-svg" viewBox="0 0 920 620" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </section>
+        <section id="chunksPanel" class="analysis-panel"></section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      repoId: null,
+      repoName: null,
+      loadingIngest: false,
+      loadingQuery: false,
+      typingTimer: null,
+      typingStep: 0,
+    };
+
+    const ingestScreen = document.getElementById("ingestScreen");
+    const chatScreen = document.getElementById("chatScreen");
+    const repoUrl = document.getElementById("repoUrl");
+    const branch = document.getElementById("branch");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const ingestLoading = document.getElementById("ingestLoading");
+    const ingestMeta = document.getElementById("ingestMeta");
+    const ingestError = document.getElementById("ingestError");
+
+    const repoTitle = document.getElementById("repoTitle");
+    const chatArea = document.getElementById("chatArea");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const includeGraph = document.getElementById("includeGraph");
+    const newRepoBtn = document.getElementById("newRepoBtn");
+    const analysisModal = document.getElementById("analysisModal");
+    const analysisMeta = document.getElementById("analysisMeta");
+    const analysisSummary = document.getElementById("analysisSummary");
+    const tracePanel = document.getElementById("tracePanel");
+    const graphPanel = document.getElementById("graphPanel");
+    const chunksPanel = document.getElementById("chunksPanel");
+    const analysisGraphSvg = document.getElementById("analysisGraphSvg");
+    const closeAnalysisBtn = document.getElementById("closeAnalysisBtn");
+    const copyAnalysisBtn = document.getElementById("copyAnalysisBtn");
+    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+
+    function setIngestLoading(flag) {
+      state.loadingIngest = flag;
+      analyzeBtn.disabled = flag;
+      ingestLoading.classList.toggle("hidden", !flag);
+    }
+
+    function setIngestError(message) {
+      if (!message) {
+        ingestError.classList.add("hidden");
+        ingestError.textContent = "";
+        return;
+      }
+      ingestError.classList.remove("hidden");
+      ingestError.textContent = message;
+    }
+
+    function setIngestMeta(message) {
+      if (!message) {
+        ingestMeta.classList.add("hidden");
+        ingestMeta.textContent = "";
+        return;
+      }
+      ingestMeta.classList.remove("hidden");
+      ingestMeta.textContent = message;
+    }
+
+    function switchToChat() {
+      ingestScreen.classList.add("hidden");
+      chatScreen.classList.remove("hidden");
+      repoTitle.textContent = `${state.repoName} (${state.repoId})`;
+      chatArea.innerHTML = "";
+      pushAssistantMessage("Repository is ready. Ask anything about the codebase.");
+      chatInput.focus();
+    }
+
+    function switchToIngest() {
+      chatScreen.classList.add("hidden");
+      ingestScreen.classList.remove("hidden");
+      setIngestError("");
+      setIngestMeta("");
+      setIngestLoading(false);
+      repoUrl.focus();
+    }
+
+    function scrollChat() {
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function pushUserMessage(text) {
+      const bubble = document.createElement("div");
+      bubble.className = "bubble user";
+      bubble.textContent = text;
+      chatArea.appendChild(bubble);
+      scrollChat();
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatInlineMarkdown(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return safe;
+    }
+
+    function formatAssistantText(text) {
+      const source = String(text ?? "").replace(/\r\n/g, "\n").trim();
+      if (!source) {
+        return '<div class="bubble-content"><p>No answer returned.</p></div>';
+      }
+
+      const lines = source.split("\n");
+      const blocks = [];
+      let i = 0;
+
+      const flushParagraph = (buffer) => {
+        if (!buffer.length) return;
+        blocks.push(`<p>${formatInlineMarkdown(buffer.join(" ").trim())}</p>`);
+        buffer.length = 0;
+      };
+
+      while (i < lines.length) {
+        const rawLine = lines[i];
+        const line = rawLine.trimEnd();
+
+        if (!line.trim()) {
+          i += 1;
+          continue;
+        }
+
+        if (line.startsWith("```")) {
+          flushParagraph([]);
+          const codeLines = [];
+          i += 1;
+          while (i < lines.length && !lines[i].trim().startsWith("```")) {
+            codeLines.push(lines[i]);
+            i += 1;
+          }
+          blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+          i += 1;
+          continue;
+        }
+
+        const bulletMatch = line.match(/^[-*•]\s+(.+)/);
+        if (bulletMatch) {
+          flushParagraph([]);
+          const items = [];
+          while (i < lines.length) {
+            const bulletLine = lines[i].trim();
+            const match = bulletLine.match(/^[-*•]\s+(.+)/);
+            if (!match) break;
+            items.push(`<li>${formatInlineMarkdown(match[1])}</li>`);
+            i += 1;
+          }
+          blocks.push(`<ul>${items.join("")}</ul>`);
+          continue;
+        }
+
+        const orderedMatch = line.match(/^\d+[.)]\s+(.+)/);
+        if (orderedMatch) {
+          flushParagraph([]);
+          const items = [];
+          while (i < lines.length) {
+            const orderedLine = lines[i].trim();
+            const match = orderedLine.match(/^\d+[.)]\s+(.+)/);
+            if (!match) break;
+            items.push(`<li>${formatInlineMarkdown(match[1])}</li>`);
+            i += 1;
+          }
+          blocks.push(`<ol>${items.join("")}</ol>`);
+          continue;
+        }
+
+        const quoteMatch = line.match(/^>\s+(.+)/);
+        if (quoteMatch) {
+          flushParagraph([]);
+          const quoteLines = [quoteMatch[1]];
+          i += 1;
+          while (i < lines.length && lines[i].trim().startsWith(">")) {
+            quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+            i += 1;
+          }
+          blocks.push(`<blockquote>${formatInlineMarkdown(quoteLines.join(" "))}</blockquote>`);
+          continue;
+        }
+
+        const paragraphLines = [line.trim()];
+        i += 1;
+        while (i < lines.length) {
+          const nextLine = lines[i].trim();
+          if (!nextLine) {
+            i += 1;
+            break;
+          }
+          if (nextLine.startsWith("```") || /^[-*•]\s+/.test(nextLine) || /^\d+[.)]\s+/.test(nextLine) || /^>\s+/.test(nextLine)) {
+            break;
+          }
+          paragraphLines.push(nextLine);
+          i += 1;
+        }
+        flushParagraph(paragraphLines);
+      }
+
+      return `<div class="bubble-content">${blocks.join("")}</div>`;
+    }
+
+    function pushAssistantMessage(text, options = {}) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "bubble assistant";
+      wrapper.innerHTML = formatAssistantText(text);
+
+      if (options.analysis) {
+        const tools = document.createElement("div");
+        tools.className = "assistant-tools";
+
+        const btn = document.createElement("button");
+        btn.className = "ghost-btn";
+        btn.textContent = "Analyze Answer";
+        btn.onclick = () => openAnalysisModal(options.analysis);
+        tools.appendChild(btn);
+
+        if (options.analysis.verification_status === "PARTIAL") {
+          const badge = document.createElement("span");
+          badge.className = "badge badge-warning";
+          badge.textContent = "Partial verification";
+          tools.appendChild(badge);
+        }
+
+        wrapper.appendChild(tools);
+      }
+
+      chatArea.appendChild(wrapper);
+      scrollChat();
+    }
+
+    function closeAnalysisModal() {
+      analysisModal.classList.add("hidden");
+      analysisGraphSvg.innerHTML = "";
+    }
+
+    function nodeColor(nodeType, highlighted) {
+      if (highlighted) return "#f59e0b";
+      if (nodeType === "file") return "#0ea5e9";
+      if (nodeType === "function") return "#10b981";
+      if (nodeType === "class") return "#a855f7";
+      return "#64748b";
+    }
+
+    function renderGraph(graph, svgEl) {
+      const nodes = Array.isArray(graph?.nodes) ? graph.nodes : [];
+      const edges = Array.isArray(graph?.edges) ? graph.edges : [];
+      const highlighted = new Set(Array.isArray(graph?.highlighted_path) ? graph.highlighted_path : []);
+
+      svgEl.innerHTML = "";
+
+      if (!nodes.length) {
+        svgEl.innerHTML = '<text x="50%" y="50%" text-anchor="middle" fill="#64748b" font-size="16">No graph data available</text>';
+        return;
+      }
+
+      const width = 920;
+      const height = 620;
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.min(width, height) * 0.36;
+
+      const positions = new Map();
+      nodes.forEach((node, index) => {
+        const angle = (2 * Math.PI * index) / Math.max(nodes.length, 1);
+        const jitter = 16;
+        const x = cx + (radius + ((index % 3) - 1) * 24) * Math.cos(angle) + ((index * 13) % jitter);
+        const y = cy + (radius + ((index % 5) - 2) * 18) * Math.sin(angle) + ((index * 17) % jitter);
+        positions.set(node.id, { x, y });
+      });
+
+      const edgeLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const nodeLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+      edges.forEach((edge) => {
+        const src = positions.get(edge.source);
+        const tgt = positions.get(edge.target);
+        if (!src || !tgt) return;
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", String(src.x));
+        line.setAttribute("y1", String(src.y));
+        line.setAttribute("x2", String(tgt.x));
+        line.setAttribute("y2", String(tgt.y));
+        line.setAttribute("stroke", edge.type === "calls" ? "#ef4444" : "#94a3b8");
+        line.setAttribute("stroke-width", edge.type === "calls" ? "2.2" : "1.2");
+        line.setAttribute("stroke-opacity", "0.75");
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = `${edge.source} -> ${edge.target} (${edge.type})`;
+        line.appendChild(title);
+        edgeLayer.appendChild(line);
+      });
+
+      nodes.forEach((node) => {
+        const pos = positions.get(node.id);
+        if (!pos) return;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", String(pos.x));
+        circle.setAttribute("cy", String(pos.y));
+        circle.setAttribute("r", highlighted.has(node.id) ? "8" : "6");
+        circle.setAttribute("fill", nodeColor(node.type, highlighted.has(node.id)));
+        circle.setAttribute("stroke", "#ffffff");
+        circle.setAttribute("stroke-width", "1.2");
+        g.appendChild(circle);
+
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", String(pos.x + 10));
+        label.setAttribute("y", String(pos.y + 4));
+        label.setAttribute("fill", "#0f172a");
+        label.setAttribute("font-size", "10");
+        label.textContent = (node.label || node.id || "node").slice(0, 40);
+        g.appendChild(label);
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = `${node.label || node.id}\nType: ${node.type || "unknown"}${node.file ? `\nFile: ${node.file}` : ""}`;
+        g.appendChild(title);
+
+        nodeLayer.appendChild(g);
+      });
+
+      svgEl.appendChild(edgeLayer);
+      svgEl.appendChild(nodeLayer);
+    }
+
+    function formatPercent(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "-";
+      const num = Number(value);
+      if (num <= 1) return `${Math.round(num * 100)}%`;
+      return `${Math.round(num)}%`;
+    }
+
+    function formatScore(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "-";
+      const num = Number(value);
+      if (num <= 1) return num.toFixed(2);
+      return (num / 100).toFixed(2);
+    }
+
+    function normalizeText(value) {
+      return String(value ?? "").trim();
+    }
+
+    function buildSummaryPill(label, value) {
+      const pill = document.createElement("span");
+      pill.className = "summary-pill";
+      const strong = document.createElement("strong");
+      strong.textContent = `${label}:`;
+      const text = document.createElement("span");
+      text.textContent = ` ${value}`;
+      pill.appendChild(strong);
+      pill.appendChild(text);
+      return pill;
+    }
+
+    function openAnalysisModal(analysis) {
+      const data = analysis || {};
+      const intent = data.intent || {};
+      const traceLog = Array.isArray(data.trace_log) ? data.trace_log : [];
+      const usedChunks = Array.isArray(data.used_chunks) ? data.used_chunks : [];
+      const graph = data.graph || null;
+
+      analysisMeta.textContent = `Status: ${normalizeText(data.verification_status) || "UNKNOWN"} | Intent: ${normalizeText(intent.primary_intent) || "-"} | Query Scope: ${normalizeText(intent.query_scope) || "-"}`;
+
+      analysisSummary.innerHTML = "";
+      analysisSummary.appendChild(buildSummaryPill("Intent", normalizeText(intent.primary_intent) || "-") );
+      analysisSummary.appendChild(buildSummaryPill("Intent Confidence", formatScore(intent.confidence)));
+      analysisSummary.appendChild(buildSummaryPill("Verification", normalizeText(data.verification_status) || "-") );
+      analysisSummary.appendChild(buildSummaryPill("Retrieval Quality", formatScore(data.retrieval_quality)));
+      analysisSummary.appendChild(buildSummaryPill("Chunks", String(usedChunks.length)));
+
+      tracePanel.innerHTML = "";
+      const traceGrid = document.createElement("div");
+      traceGrid.className = "trace-grid";
+
+      const metrics = [
+        ["Fallback Used", traceLog.some((item) => /fallback/i.test(normalizeText(item?.reason)) || (Array.isArray(item?.missing_signals) && item.missing_signals.some((signal) => /fallback|more_context|low_quality/i.test(normalizeText(signal))))) ? "Yes" : "No"],
+        ["Trace Steps", String(traceLog.length || 0)],
+        ["Planner Status", normalizeText(data.planner_status) || "-"],
+        ["Groundedness", formatScore(data.retrieval_quality)],
+        ["Intent Scope", normalizeText(intent.query_scope) || "-"]
+      ];
+
+      metrics.forEach(([label, value]) => {
+        const card = document.createElement("div");
+        card.className = "trace-card";
+        card.innerHTML = `<div class="metric-label">${label}</div><div class="metric-value">${value}</div>`;
+        traceGrid.appendChild(card);
+      });
+      tracePanel.appendChild(traceGrid);
+
+      const stepsWrap = document.createElement("div");
+      stepsWrap.className = "trace-step-list";
+
+      const introStep = document.createElement("div");
+      introStep.className = "trace-step ok";
+      introStep.innerHTML = `
+        <div class="trace-step-head">
+          <div class="trace-step-title">1. Route & Retrieval Setup</div>
+          <div class="trace-step-meta">Intent: ${normalizeText(intent.primary_intent) || "-"}</div>
+        </div>
+        <div>Query scope: ${normalizeText(intent.query_scope) || "-"}. Confidence: ${formatScore(intent.confidence)}. The system then runs retrieval and planner steps using the current code context.</div>
+      `;
+      stepsWrap.appendChild(introStep);
+
+      traceLog.forEach((item, index) => {
+        const step = document.createElement("div");
+        const isFallback = /fallback/i.test(normalizeText(item?.reason)) || (Array.isArray(item?.missing_signals) && item.missing_signals.some((signal) => /fallback|more_context|low_quality/i.test(normalizeText(signal))));
+        step.className = `trace-step ${isFallback ? "warn" : "ok"}`;
+        const reason = normalizeText(item?.reason) || "No reason provided";
+        const tool = normalizeText(item?.tool) || `Step ${index + 1}`;
+        const quality = item?.quality !== undefined ? formatScore(item.quality) : "-";
+        const chunksReturned = item?.chunks_returned !== undefined ? String(item.chunks_returned) : "-";
+        const missing = Array.isArray(item?.missing_signals) && item.missing_signals.length ? item.missing_signals.join(", ") : "None";
+        step.innerHTML = `
+          <div class="trace-step-head">
+            <div class="trace-step-title">${index + 2}. ${tool}</div>
+            <div class="trace-step-meta">Quality: ${quality} | Chunks: ${chunksReturned}</div>
+          </div>
+          <div>${reason}</div>
+          <div class="chunk-meta" style="margin-top:6px;">Missing signals: ${missing}</div>
+        `;
+        stepsWrap.appendChild(step);
+      });
+
+      const verdictStep = document.createElement("div");
+      verdictStep.className = "trace-step ok";
+      verdictStep.innerHTML = `
+        <div class="trace-step-head">
+          <div class="trace-step-title">Final Verification</div>
+          <div class="trace-step-meta">Status: ${normalizeText(data.verification_status) || "-"}</div>
+        </div>
+        <div>Retrieval quality: ${formatScore(data.retrieval_quality)}. The answer is then returned with the existing response flow unchanged.</div>
+      `;
+      stepsWrap.appendChild(verdictStep);
+      tracePanel.appendChild(stepsWrap);
+
+      chunksPanel.innerHTML = "";
+      const chunkList = document.createElement("div");
+      chunkList.className = "chunk-list";
+
+      if (!usedChunks.length) {
+        const empty = document.createElement("div");
+        empty.className = "trace-card";
+        empty.textContent = "No chunks were returned for this answer.";
+        chunkList.appendChild(empty);
+      } else {
+        usedChunks.forEach((chunk) => {
+          const card = document.createElement("details");
+          card.className = "chunk-card";
+          const summary = normalizeText(chunk.summary) || "No summary available.";
+          const functionName = normalizeText(chunk.function_name) || "-";
+          const filePath = normalizeText(chunk.file_path) || "-";
+          const chunkId = normalizeText(chunk.chunk_id) || normalizeText(chunk.node_id) || "-";
+          const score = chunk.score !== undefined ? formatScore(chunk.score) : "-";
+          const metaBits = [`File: ${filePath}`, `Score: ${score}`];
+          if (chunk.class_name) metaBits.push(`Class: ${normalizeText(chunk.class_name)}`);
+          if (chunk.chunk_type) metaBits.push(`Type: ${normalizeText(chunk.chunk_type)}`);
+          card.innerHTML = `
+            <summary style="list-style:none; cursor:pointer;">
+              <div class="chunk-topline">
+                <div class="chunk-id">${chunkId}</div>
+                <div class="chunk-meta">${metaBits.join(" | ")}</div>
+              </div>
+              <div class="chunk-meta">${functionName !== "-" ? `Function: ${functionName}` : ""}</div>
+              <div class="chunk-summary">${summary}</div>
+            </summary>
+          `;
+
+          const details = document.createElement("div");
+          details.className = "details-block";
+          details.textContent = JSON.stringify(chunk, null, 2);
+          card.appendChild(details);
+          chunkList.appendChild(card);
+        });
+      }
+      chunksPanel.appendChild(chunkList);
+
+      renderGraph(graph, analysisGraphSvg);
+      setAnalysisTab("trace");
+      analysisModal.classList.remove("hidden");
+    }
+
+    function setAnalysisTab(tabName) {
+      tabButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.tab === tabName);
+      });
+      tracePanel.classList.toggle("active", tabName === "trace");
+      graphPanel.classList.toggle("active", tabName === "graph");
+      chunksPanel.classList.toggle("active", tabName === "chunks");
+    }
+
+    function setTyping(flag, detail = "") {
+      let typing = document.getElementById("typingIndicator");
+      if (flag) {
+        if (!typing) {
+          typing = document.createElement("div");
+          typing.id = "typingIndicator";
+          typing.className = "typing";
+          const title = document.createElement("div");
+          title.className = "typing-title";
+          title.textContent = "TraceMind is thinking...";
+          const log = document.createElement("div");
+          log.className = "typing-log";
+          log.id = "typingLog";
+          log.textContent = "Preparing retrieval pipeline...";
+          typing.appendChild(title);
+          typing.appendChild(log);
+          chatArea.appendChild(typing);
+
+          const steps = [
+            "Preparing retrieval pipeline...",
+            "Searching related code and metadata...",
+            "Checking dependencies, callees, and callers...",
+            "Building a grounded answer from the strongest evidence...",
+          ];
+          state.typingStep = 0;
+          if (state.typingTimer) clearInterval(state.typingTimer);
+          state.typingTimer = setInterval(() => {
+            const liveLog = document.getElementById("typingLog");
+            if (!liveLog) return;
+            state.typingStep = (state.typingStep + 1) % steps.length;
+            liveLog.textContent = detail
+              ? `${steps[state.typingStep]}\n${detail}`
+              : steps[state.typingStep];
+          }, 1800);
+        }
+        const liveLog = document.getElementById("typingLog");
+        if (liveLog && detail) {
+          liveLog.textContent = detail;
+        }
+      } else if (typing) {
+        if (state.typingTimer) {
+          clearInterval(state.typingTimer);
+          state.typingTimer = null;
+        }
+        typing.remove();
+      }
+      scrollChat();
+    }
+
+    async function ingestRepo() {
+      const url = repoUrl.value.trim();
+      const selectedBranch = (branch.value || "main").trim() || "main";
+
+      if (!url) {
+        setIngestError("Please provide a GitHub URL.");
+        return;
+      }
+
+      setIngestError("");
+      setIngestMeta("");
+      setIngestLoading(true);
+
+      try {
+        const response = await fetch("/ingest", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ github_url: url, branch: selectedBranch }),
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.detail || "Failed to ingest repository.");
+        }
+
+        state.repoId = payload.repo_id;
+        state.repoName = payload.repo_name;
+
+        setIngestMeta(
+          `${payload.repo_name} indexed: ${payload.chunks_indexed} chunks, ${payload.nodes_in_graph} graph nodes.`
+        );
+
+        setTimeout(() => switchToChat(), 500);
+      } catch (error) {
+        setIngestError(error.message || "Unexpected error during repository analysis.");
+      } finally {
+        setIngestLoading(false);
+      }
+    }
+
+    async function sendQuery() {
+      if (state.loadingQuery) return;
+      const query = chatInput.value.trim();
+      if (!query) return;
+      if (!state.repoId) {
+        pushAssistantMessage("No repository is active. Please ingest a repository first.");
+        return;
+      }
+
+      state.loadingQuery = true;
+      sendBtn.disabled = true;
+      chatInput.disabled = true;
+
+      pushUserMessage(query);
+      chatInput.value = "";
+      setTyping(true, "Showing progress while the server resolves code context...");
+
+      try {
+        const response = await fetch("/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            repo_id: state.repoId,
+            query,
+            include_graph: includeGraph.checked,
+          }),
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.detail || "Query failed.");
+        }
+
+        pushAssistantMessage(payload.answer || "No answer returned.", {
+          analysis: payload,
+        });
+      } catch (error) {
+        pushAssistantMessage(`Error: ${error.message || "Unexpected failure"}`);
+      } finally {
+        setTyping(false);
+        state.loadingQuery = false;
+        sendBtn.disabled = false;
+        chatInput.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    analyzeBtn.addEventListener("click", ingestRepo);
+    sendBtn.addEventListener("click", sendQuery);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendQuery();
+    });
+    newRepoBtn.addEventListener("click", switchToIngest);
+    closeAnalysisBtn.addEventListener("click", closeAnalysisModal);
+    copyAnalysisBtn.addEventListener("click", async () => {
+      const activeTrace = tracePanel.innerText || "";
+      try {
+        await navigator.clipboard.writeText(activeTrace);
+        copyAnalysisBtn.textContent = "Copied";
+        setTimeout(() => (copyAnalysisBtn.textContent = "Copy Trace"), 1200);
+      } catch {
+        copyAnalysisBtn.textContent = "Copy failed";
+        setTimeout(() => (copyAnalysisBtn.textContent = "Copy Trace"), 1200);
+      }
+    });
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => setAnalysisTab(button.dataset.tab));
+    });
+    analysisModal.addEventListener("click", (event) => {
+      if (event.target === analysisModal) closeAnalysisModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !analysisModal.classList.contains("hidden")) {
+        closeAnalysisModal();
+      }
+    });
+
+    repoUrl.focus();
+  </script>
+</body>
+</html>
