@@ -1,4 +1,4 @@
 {
-  "embedding_model": "text-embedding-3-small",
+  "embedding_model": "hash",
   "embedding_dim": 384
 }

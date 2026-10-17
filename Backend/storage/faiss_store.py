@@ -35,13 +35,23 @@ class FAISSStore:
         try:
             if OpenAI is None:
                 raise RuntimeError("openai package is not available")
-            self._client = OpenAI()
+            api_key = os.getenv("OPENAI_API_KEY")
+            if not api_key or not api_key.strip():
+                raise RuntimeError("OPENAI_API_KEY is not set")
+            client = OpenAI(api_key=api_key)
+            client.embeddings.create(
+                model=self.embedding_model,
+                input=["probe"],
+                dimensions=self.dim,
+            )
+            self._client = client
             self._use_openai = True
-            self.index = faiss.IndexFlatL2(self.dim)
             print(f"[faiss_store] Using OpenAI embeddings ({self.embedding_model}, dim={self.dim})")
-        except Exception:
-            print(f"[faiss_store] OpenAI embeddings unavailable — using hash embedding (dim={self.dim})")
+        except Exception as exc:
             self._use_openai = False
+            self._client = None
+            self.embedding_model = "hash"
+            print(f"[faiss_store] OpenAI embeddings unavailable ({type(exc).__name__}) — using hash embedding (dim={self.dim})")
 
     def _normalize_rows(self, vectors: np.ndarray) -> np.ndarray:
         norms = np.linalg.norm(vectors, axis=1, keepdims=True)
@@ -83,6 +93,10 @@ class FAISSStore:
             except Exception as exc:
                 print(f"[faiss_store] OpenAI embedding call failed — falling back to hash embedding: {exc}")
                 self._use_openai = False
+                self.embedding_model = "hash"
+                if self.metadata and self.index.ntotal > 0:
+                    self._rebuild_index_from_metadata()
+                    self.save()
         return self._hash_embed(texts)
 
     def _rebuild_index_from_metadata(self):

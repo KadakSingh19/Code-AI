@@ -45,9 +45,11 @@ class RepoRegistry:
                 if not isinstance(meta, dict):
                     continue
                 updated = dict(meta)
-                cache_dir = str(updated.get("cache_dir") or "")
-                if "tracemind_layer1" in cache_dir:
-                    updated["cache_dir"] = self._repo_cache_dir(repo_id)
+                expected_cache = self._repo_cache_dir(repo_id)
+                current_cache = str(updated.get("cache_dir") or "")
+                if not os.path.isdir(current_cache) or os.path.isdir(expected_cache):
+                    updated["cache_dir"] = expected_cache
+                    updated["source_snapshot_dir"] = os.path.join(expected_cache, "repo_snapshot")
                 normalized[repo_id] = updated
 
             if normalized != data:
@@ -200,11 +202,15 @@ class RepoRegistry:
                 status_code=404,
                 detail="Unknown repo_id. Ingest a repository first.",
             )
-        cache_dir = str(meta.get("cache_dir") or self._repo_cache_dir(repo_id))
-        if "tracemind_layer1" in cache_dir:
-            cache_dir = self._repo_cache_dir(repo_id)
+        expected_cache = self._repo_cache_dir(repo_id)
+        current_cache = str(meta.get("cache_dir") or "")
+        if not os.path.isdir(current_cache) or os.path.isdir(expected_cache):
+            cache_dir = expected_cache
             meta["cache_dir"] = cache_dir
+            meta["source_snapshot_dir"] = os.path.join(cache_dir, "repo_snapshot")
             self._save_meta()
+        else:
+            cache_dir = current_cache
         if repo_id not in self.engines:
             self.engines[repo_id] = RepoEngine(cache_dir)
         return self.engines[repo_id]

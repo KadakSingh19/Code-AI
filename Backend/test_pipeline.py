@@ -1,4 +1,8 @@
-from __future__ import annotations
+import sys
+
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 import json
 from pathlib import Path
@@ -52,9 +56,11 @@ check(
     "details missing or invalid",
 )
 
+ready_repos = payload.get("details", {}).get("repo_ids", [])
+target_repo_id = ready_repos[0] if ready_repos else "class-track-43aba04e88"
 query_response = client.post(
     "/query",
-    json={"repo_id": "fastapi-248c26c0c2", "query": "what is this project about", "include_graph": False},
+    json={"repo_id": target_repo_id, "query": "what is this project about", "include_graph": False},
 )
 
 print("QUERY STATUS:", query_response.status_code)
