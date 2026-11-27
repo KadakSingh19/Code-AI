@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --tm-background: #f7f9fb;
+  --tm-sidebar: #ffffff;
+  --tm-surface: #ffffff;
+  --tm-elevated: #f0f4f8;
+  --tm-border: #dfe7ef;
+  --tm-primary: #2563eb;
+  --tm-primary-hover: #1d4ed8;
+  --tm-foreground: #17202b;
+  --tm-muted: #687789;
+  --tm-success: #16a34a;
+  --tm-warning: #d97706;
+  --tm-error: #dc2626;
+}
+
+.dark {
+  color-scheme: dark;
+  --tm-background: #15171b;
+  --tm-sidebar: #111317;
+  --tm-surface: #1c1f24;
+  --tm-elevated: #25292f;
+  --tm-border: #343941;
+  --tm-primary: #668ff5;
+  --tm-primary-hover: #7da0fa;
+  --tm-foreground: #eceef2;
+  --tm-muted: #a1a7b2;
+  --tm-success: #22c55e;
+  --tm-warning: #f59e0b;
+  --tm-error: #ef4444;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  background: var(--tm-background);
+  color: var(--tm-foreground);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--tm-primary);
+  outline-offset: 2px;
+}
+.font-mono,
+code,
+pre {
+  font-family: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+.markdown-answer > :first-child {
+  margin-top: 0;
+}
+.markdown-answer > :last-child {
+  margin-bottom: 0;
+}
+.markdown-answer p {
+  margin: 0.65rem 0;
+}
+.markdown-answer h1,
+.markdown-answer h2,
+.markdown-answer h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tm-foreground);
+}
+.markdown-answer h1 {
+  font-size: 1.35rem;
+}
+.markdown-answer h2 {
+  font-size: 1.15rem;
+}
+.markdown-answer h3 {
+  font-size: 1rem;
+}
+.markdown-answer ul,
+.markdown-answer ol {
+  margin: 0.65rem 0;
+  padding-left: 1.35rem;
+}
+.markdown-answer ul {
+  list-style: disc;
+}
+.markdown-answer ol {
+  list-style: decimal;
+}
+.markdown-answer li {
+  margin: 0.25rem 0;
+}
+.markdown-answer blockquote {
+  margin: 0.8rem 0;
+  border-left: 3px solid var(--tm-primary);
+  padding-left: 0.8rem;
+  color: var(--tm-muted);
+}
+.markdown-answer code {
+  border-radius: 0.25rem;
+  background: var(--tm-elevated);
+  padding: 0.12rem 0.3rem;
+  font-size: 0.88em;
+}
+.markdown-answer pre {
+  margin: 0.8rem 0;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background: #202329;
+  padding: 0.85rem;
+  color: #e6f4ed;
+  line-height: 1.55;
+}
+.markdown-answer pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.markdown-answer a {
+  color: var(--tm-primary);
+  text-decoration: underline;
+}
+.dark .markdown-answer h1,
+.dark .markdown-answer h2,
+.dark .markdown-answer h3 {
+  color: #e5e7eb;
+}
+.dark .markdown-answer blockquote {
+  color: #94a3b8;
+}

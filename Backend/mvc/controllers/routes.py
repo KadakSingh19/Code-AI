@@ -1,7 +1,6 @@
 from typing import Any, Dict
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import RedirectResponse
 
 from mvc.schemas import (
     HealthResponse,
@@ -16,14 +15,6 @@ from mvc.services.repo_registry import RepoRegistry
 
 def build_router(registry: RepoRegistry, groq_client: GroqClient) -> APIRouter:
     router = APIRouter()
-
-    @router.get("/", include_in_schema=False)
-    async def root_redirect() -> RedirectResponse:
-        return RedirectResponse(url="/static/index.html")
-
-    @router.get("/frontend", include_in_schema=False)
-    async def frontend_redirect() -> RedirectResponse:
-        return RedirectResponse(url="/static/index.html")
 
     @router.post("/ingest", response_model=IngestResponse)
     async def ingest_repo(request: IngestRequest) -> IngestResponse:
